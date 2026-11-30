@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata, norm
 from asia_workflow import load_archive, SOURCE
-from ferm_model import rm_law, simulate, estimate, bits, metrics, gravity_terms, fit_loglinear
+from ferm_model import rm_law, simulate, estimate, bits, metrics
 
 
 def run_audit(run_dir, *, profile='quick', seed=20261021):
@@ -201,16 +201,9 @@ def run_audit(run_dir, *, profile='quick', seed=20261021):
         print(exp['name'],'choices frozen; independent simulation complete',flush=True)
     pd.concat(selected_all,ignore_index=True).to_csv(run/'all_frozen_choices.csv',index=False)
     (run/'FROZEN.json').write_text(json.dumps(dict(experiments=[e['name'] for e in EXPERIMENTS])))
-    # Fit Gravity using H1 only; persist it so loading/plotting never refits.
-    terms = gravity_terms(nodes, pd.DataFrame(distance, index=codes, columns=codes), np.zeros((n,n)))[:,:,:2]
-    glp, gravity_fit = fit_loglinear(terms, train, bounds=[(0., None), (0., None)])
-    gpd = np.exp(glp)
-    pd.DataFrame(gpd, index=codes, columns=codes).to_csv(run/'gravity_probabilities.csv')
-    gravity_fit.update(model='origin-constrained gravity', calibration='H1 multinomial likelihood',
-        population_exponent=gravity_fit['parameters'][0], distance_decay=gravity_fit['parameters'][1],
-        parameter_bounds=[[0., None], [0., None]], uses_gdp_or_sci=False,
-        probability_method='analytic conditional softmax; no Monte Carlo or pseudocount')
-    (run/'gravity_fit.json').write_text(json.dumps(gravity_fit, indent=2))
+    # Fit both gravity benchmarks using H1 only; plotting never refits.
+    from gravity_benchmark import save_benchmarks
+    save_benchmarks(run, nodes, distance, train)
 
     assert (run/'FROZEN.json').exists()
     frame=pd.read_csv(SOURCE/'flows_test_h2.csv',index_col=0)

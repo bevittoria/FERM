@@ -58,7 +58,7 @@ change audit budgets.
 - Fitting and evaluation pseudocount sensitivity: 5, 50 and 500.
 - `baseline`, `independent_seed` and `larger_fit` (fourfold H1 budget).
 - Raw counts, frozen choices, acceptance diagnostics and origin diagnostics.
-- Gravity with two nonnegative exponents, fitted on H1 only and saved.
+- Gravity with two nonnegative exponents, plus Gravity + GDP with a third nonnegative coefficient; both fitted on H1 only and saved.
 
 Quick mode retains every audit category and all three experiments with
 smaller budgets. No external historical archive or saved-result subset in
@@ -77,7 +77,7 @@ outputs/<run_name>/
 ```
 
 `EXPERIMENT`, `FIT_ALPHA` and `EVAL_ALPHA` select the audit comparison to plot.
-Gravity is not refitted while plotting. Changing `FIT_ALPHA` selects a saved
+Gravity is not refitted while plotting. New audits also display Gravity + GDP; older archives remain unchanged and display only their saved benchmarks. Changing `FIT_ALPHA` selects a saved
 calibration; changing `EVAL_ALPHA` regularizes the saved final counts.
 
 H1 selects parameters; H2 evaluates destination allocation conditional on
@@ -140,3 +140,36 @@ checks covered every audit category and loading/plotting with fitting and
 sampling disabled. Toy results matched the original numerical implementation;
 loading, plotting without simulation and detection of modified results were
 also checked. Full production runs were not launched for verification.
+
+## Gravity + GDP without rerunning FERM
+
+From this project directory:
+
+```sh
+python3 scripts/gravity_benchmark.py
+```
+
+This fits the original gravity and a GDP-enriched variant on January--June 2022
+flows, freezes both fits, and evaluates July--December 2022. Outputs go to a new
+`outputs/gravity_gdp_<timestamp>_<id>/` directory. `--output PATH` selects a new
+location; an existing directory is rejected. No FERM simulations are rerun.
+
+The enriched conditional law is
+$p_{ij} \propto n_j^{\beta}d_{ij}^{-\gamma}\exp(\eta x_j)$ for $j\ne i$,
+where $x_j$ is globally standardized $\log(1+\mathrm{GDPpc}_j)$, using the same
+2021 GDP snapshot and fixed 44-location support as FERM. All three coefficients
+are fitted jointly with nonnegative bounds. Setting $\eta=0$ recovers baseline
+gravity. An origin-only GDP term and a common foreign-destination intercept
+cancel in the row normalization and are not separately fitted.
+
+Files include both probability matrices, fit coefficients and normalization
+statistics, H1/H2 scores, and source/code hashes. H2 totals are imposed only for
+evaluation, not for fitting. This remains an exploratory comparison on previously
+inspected H2. GDP is included but SCI is not: this is not yet a comparison with
+all the information supplied to GDP + SCI FERM.
+
+Run regression and model checks with:
+
+```sh
+python3 -m unittest discover -s tests -v
+```

@@ -1,0 +1,140 @@
+{
+  "run": "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM_python/outputs/asia_normalization_audit/production_20261021T100258_1da55645",
+  "experiment": "baseline",
+  "fit_alpha": 50.0,
+  "eval_alpha": 50.0,
+  "curves": [
+    [
+      "GDP",
+      "GDP",
+      "#64708a",
+      ":"
+    ],
+    [
+      "SCI",
+      "SCI",
+      "#56b4e9",
+      ":"
+    ],
+    [
+      "Barrier only",
+      "Shift",
+      "#9467bd",
+      ":"
+    ],
+    [
+      "GDP + SCI",
+      "GDP + SCI",
+      "#009d9a",
+      ":"
+    ],
+    [
+      "GDP + barrier",
+      "GDP + shift",
+      "#e69f00",
+      ":"
+    ],
+    [
+      "SCI + barrier",
+      "SCI + shift",
+      "#9a6642",
+      ":"
+    ],
+    [
+      "GDP + SCI + barrier",
+      "GDP + SCI + shift",
+      "#d64265",
+      "-"
+    ]
+  ],
+  "source_sha256": {
+    "nodes.csv": "a59ee5b62b4f3b4f76d5fd8c2b8684d7ced0eade19017b89d31abe49df79f727",
+    "distances_km.csv": "a16c6b99c51cc3ddfca9b3b5652ec48bb1c32db0bbbcc03eaa83f17da9d681c0",
+    "sci_2021_raw.csv": "e6a5ff2681d7395ba5dc5a26b80a6a2b584270ba71511037a98b054a768797fb",
+    "flows_train_h1.csv": "034d1587efae2a61699930e57fa7645c388cf13610cb781565419d7560da1fdc",
+    "flows_test_h2.csv": "e171aaf515630cd3721ff2c5c83f7875530922714bbdc13e7b4cc8d1563aa42c",
+    "protocol.json": "cc17df2047551c88ffe64726530f1ae58c103170b4c92ddd04577b1b575d81ff"
+  },
+  "gravity": {
+    "parameters": [
+      0.34852190067968547,
+      0.5965587890716231
+    ],
+    "free_parameters": 2,
+    "boundary": false,
+    "train_bits": 5.01039579208915,
+    "projected_gradient": 4.515778164815645e-11,
+    "model": "origin-constrained gravity",
+    "calibration": "H1 multinomial likelihood",
+    "population_exponent": 0.34852190067968547,
+    "distance_decay": 0.5965587890716231,
+    "parameter_bounds": [
+      [
+        0.0,
+        null
+      ],
+      [
+        0.0,
+        null
+      ]
+    ],
+    "parameter_names": [
+      "population_exponent",
+      "distance_decay"
+    ],
+    "uses_gdp": false,
+    "uses_sci": false,
+    "uses_gdp_or_sci": false,
+    "probability_method": "analytic conditional softmax; no Monte Carlo or pseudocount",
+    "gdp_variant": {
+      "parameters": [
+        0.5563852389526228,
+        0.7494897761033735,
+        0.8420403873034172
+      ],
+      "free_parameters": 3,
+      "boundary": false,
+      "train_bits": 4.657737787811036,
+      "projected_gradient": 5.021582940239284e-09,
+      "model": "origin-constrained gravity + GDP",
+      "calibration": "H1 multinomial likelihood",
+      "population_exponent": 0.5563852389526228,
+      "distance_decay": 0.7494897761033735,
+      "parameter_bounds": [
+        [
+          0.0,
+          null
+        ],
+        [
+          0.0,
+          null
+        ],
+        [
+          0.0,
+          null
+        ]
+      ],
+      "parameter_names": [
+        "population_exponent",
+        "distance_decay",
+        "gdp_weight"
+      ],
+      "uses_gdp": true,
+      "uses_sci": false,
+      "uses_gdp_or_sci": true,
+      "probability_method": "analytic conditional softmax; no Monte Carlo or pseudocount",
+      "gdp_transform": {
+        "column": "gdp_per_capita_2021",
+        "transform": "log1p, globally standardized over fixed country support",
+        "center": 8.8293908619688,
+        "scale": 1.3860146017115702,
+        "ddof": 0,
+        "reference_year": 2021
+      },
+      "gdp_weight": 0.8420403873034172
+    }
+  },
+  "gravity_benchmark_run": "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/outputs/gravity_gdp_20261124T111617Z_59e858",
+  "comparison_note": "Archived three-run FERM audit, with new H1-fitted Gravity + GDP; no FERM refit.",
+  "plot_code_sha256": "781e00ba226432d4eb573b8276202a594d31d04ec2ca26cacf9c2297dcba822b"
+}

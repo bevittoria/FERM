@@ -1,0 +1,32 @@
+{
+  "parameters": [
+    0.34852190067968547,
+    0.5965587890716231
+  ],
+  "free_parameters": 2,
+  "boundary": false,
+  "train_bits": 5.01039579208915,
+  "projected_gradient": 4.515778164815645e-11,
+  "model": "origin-constrained gravity",
+  "calibration": "H1 multinomial likelihood",
+  "population_exponent": 0.34852190067968547,
+  "distance_decay": 0.5965587890716231,
+  "parameter_bounds": [
+    [
+      0.0,
+      null
+    ],
+    [
+      0.0,
+      null
+    ]
+  ],
+  "parameter_names": [
+    "population_exponent",
+    "distance_decay"
+  ],
+  "uses_gdp": false,
+  "uses_sci": false,
+  "uses_gdp_or_sci": false,
+  "probability_method": "analytic conditional softmax; no Monte Carlo or pseudocount"
+}

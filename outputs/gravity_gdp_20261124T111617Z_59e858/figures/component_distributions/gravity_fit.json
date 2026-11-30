@@ -1,0 +1,79 @@
+{
+  "parameters": [
+    0.34852190067968547,
+    0.5965587890716231
+  ],
+  "free_parameters": 2,
+  "boundary": false,
+  "train_bits": 5.01039579208915,
+  "projected_gradient": 4.515778164815645e-11,
+  "model": "origin-constrained gravity",
+  "calibration": "H1 multinomial likelihood",
+  "population_exponent": 0.34852190067968547,
+  "distance_decay": 0.5965587890716231,
+  "parameter_bounds": [
+    [
+      0.0,
+      null
+    ],
+    [
+      0.0,
+      null
+    ]
+  ],
+  "parameter_names": [
+    "population_exponent",
+    "distance_decay"
+  ],
+  "uses_gdp": false,
+  "uses_sci": false,
+  "uses_gdp_or_sci": false,
+  "probability_method": "analytic conditional softmax; no Monte Carlo or pseudocount",
+  "gdp_variant": {
+    "parameters": [
+      0.5563852389526228,
+      0.7494897761033735,
+      0.8420403873034172
+    ],
+    "free_parameters": 3,
+    "boundary": false,
+    "train_bits": 4.657737787811036,
+    "projected_gradient": 5.021582940239284e-09,
+    "model": "origin-constrained gravity + GDP",
+    "calibration": "H1 multinomial likelihood",
+    "population_exponent": 0.5563852389526228,
+    "distance_decay": 0.7494897761033735,
+    "parameter_bounds": [
+      [
+        0.0,
+        null
+      ],
+      [
+        0.0,
+        null
+      ],
+      [
+        0.0,
+        null
+      ]
+    ],
+    "parameter_names": [
+      "population_exponent",
+      "distance_decay",
+      "gdp_weight"
+    ],
+    "uses_gdp": true,
+    "uses_sci": false,
+    "uses_gdp_or_sci": true,
+    "probability_method": "analytic conditional softmax; no Monte Carlo or pseudocount",
+    "gdp_transform": {
+      "column": "gdp_per_capita_2021",
+      "transform": "log1p, globally standardized over fixed country support",
+      "center": 8.8293908619688,
+      "scale": 1.3860146017115702,
+      "ddof": 0,
+      "reference_year": 2021
+    },
+    "gdp_weight": 0.8420403873034172
+  }
+}

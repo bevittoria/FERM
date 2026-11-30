@@ -1,0 +1,17 @@
+{
+  "source_sha256": {
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/data/asia_2022/nodes.csv": "a59ee5b62b4f3b4f76d5fd8c2b8684d7ced0eade19017b89d31abe49df79f727",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/data/asia_2022/distances_km.csv": "a16c6b99c51cc3ddfca9b3b5652ec48bb1c32db0bbbcc03eaa83f17da9d681c0",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/data/asia_2022/flows_train_h1.csv": "034d1587efae2a61699930e57fa7645c388cf13610cb781565419d7560da1fdc",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/data/asia_2022/flows_test_h2.csv": "e171aaf515630cd3721ff2c5c83f7875530922714bbdc13e7b4cc8d1563aa42c",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/data/asia_2022/protocol.json": "cc17df2047551c88ffe64726530f1ae58c103170b4c92ddd04577b1b575d81ff"
+  },
+  "code_sha256": {
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/scripts/gravity_benchmark.py": "07c383210ca84f9b29c49061b1451086072d5d784616fd6af38b63dd4f9e4e42",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/scripts/ferm_model.py": "14023e3ffba33454db4f2d55a3d56217e2ca3e093c17e894f1f6a6aac7d89287",
+    "/Users/vittoriabettio/Desktop/PhD/Research/FERM/Github/FERM/scripts/asia_workflow.py": "893624ba0ccd0f349be981c354421bf1a4f99cee5d571be570d0504e992c8e40"
+  },
+  "calibration": "January-June 2022",
+  "evaluation": "July-December 2022",
+  "caveat": "Exploratory comparison on previously inspected H2; GDP only, not matched GDP+SCI inputs."
+}

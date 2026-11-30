@@ -55,6 +55,20 @@ def _load_comparison(run_name, experiment, fit_alpha, eval_alpha):
                  ('Gravity',totals[:,None]*gravity_prob,'#30743d','-')]
     assert np.allclose((totals[:,None]*gravity_prob).sum(1),totals)
     cdf_selected=[dict(label='Gravity',**metrics(gravity_prob,obs,rm))]
+    # Older archives remain valid; new audits also carry the GDP-enriched fit.
+    extra_p = CDF_RUN/'gravity_gdp_probabilities.csv'
+    extra_fit = CDF_RUN/'gravity_gdp_fit.json'
+    if extra_p.exists() != extra_fit.exists():
+        raise ValueError('Incomplete Gravity + GDP artifacts.')
+    if extra_p.exists():
+        gframe = pd.read_csv(extra_p, index_col=0)
+        assert gframe.index.tolist() == codes and gframe.columns.tolist() == codes
+        gp = gframe.to_numpy(float)
+        assert np.isfinite(gp).all() and (gp >= 0).all()
+        assert np.allclose(gp.sum(1), 1) and np.all(np.diag(gp) == 0)
+        flow_models.append(('Gravity + GDP', totals[:, None]*gp, '#76a641', '-'))
+        cdf_selected.append(dict(label='Gravity + GDP', **metrics(gp, obs, rm)))
+        gravity_fit = dict(gravity_fit, gdp_variant=json.loads(extra_fit.read_text()))
     for label,family,color,style in CURVES:
         chosen=choices[choices.experiment.eq(experiment)&choices.fit_alpha.eq(fit_alpha)
             &choices.group.eq('historical')&choices.gdp_mode.eq('log_z')
@@ -120,6 +134,7 @@ def export_component_distributions(run_name, experiment='baseline', fit_alpha=50
         fit_alpha=fit_alpha,eval_alpha=eval_alpha,curves=CURVES,source_sha256=hashes,gravity=gravity_fit),indent=2))
     (combined_out / 'caption.tex').write_text(
         '\\caption{Asia audit: seven separately H1-calibrated FERM component specifications, analytic RM and origin-constrained Gravity. Gravity uses $p_{ij}\\propto n_j^{\\beta}d_{ij}^{-\\gamma}$ with nonnegative exponents fitted on H1 only. Predictions condition on observed H2 origin totals. Distance CDFs are flow-weighted; flow-size CDFs give equal weight to all off-diagonal corridors, including observed zeros. Comparisons are descriptive, with no hypothesis tests. '
+        + ('Gravity + GDP additionally uses an exponential term in globally standardized log-GDP per capita, with all three nonnegative coefficients fitted on H1. ' if 'gdp_variant' in gravity_fit else '')
         + f'{n} locations and {int(off.sum())} corridors; fitting alpha={fit_alpha:g}, evaluation alpha={eval_alpha:g}. '
         + 'Nonneutral FERM probabilities pool the archived final Monte Carlo replicas before regularization.'
         + '}\n')
@@ -159,7 +174,7 @@ def plot_metric_comparison(run_name, experiment='baseline', fit_alpha=50., eval_
         rows.append(dict(model=label,color=color,distance_gap=distance_gap,size_gap=size_gap,
                          improved_fraction=fraction,gain_bits=score['gain_bits'],cpc=score['cpc']))
     table=pd.DataFrame(rows)
-    fig,axes=plt.subplots(1,5,figsize=(12,4.3),sharey=True,layout='constrained')
+    fig,axes=plt.subplots(1,5,figsize=(12,4.6),sharey=True,layout='constrained')
     columns=['distance_gap','size_gap','improved_fraction','gain_bits','cpc']
     titles=['A  Distance distribution','B  Flow-size distribution','C  Corridors improved','D  Allocation gain','E  Flow overlap']
     labels=['Max. CDF gap\nLower is better','Max. CDF gap\nLower is better','Share improved vs RM\nHigher is better','Bits / migrant vs RM\nHigher is better','CPC\nHigher is better']
@@ -189,6 +204,7 @@ def plot_metric_comparison(run_name, experiment='baseline', fit_alpha=50., eval_
         eval_alpha=eval_alpha,source_sha256=hashes,gravity=gravity_fit,aggregate_metric='supremum absolute CDF difference; descriptive, no test'),indent=2))
     (out / 'caption.tex').write_text(
         '\\caption{Asia audit: seven separately H1-calibrated FERM component specifications, analytic RM and origin-constrained Gravity. Gravity uses $p_{ij}\\propto n_j^{\\beta}d_{ij}^{-\\gamma}$ with nonnegative exponents fitted on H1 only. Predictions condition on observed H2 origin totals. Distance CDFs are flow-weighted; flow-size CDFs give equal weight to all off-diagonal corridors, including observed zeros. Comparisons are descriptive, with no hypothesis tests. Panels show maximum distance-CDF gap, maximum flow-size-CDF gap, fraction of corridors with lower absolute log-ratio error than RM, bits per migrant gained over RM, and CPC. Lower gaps and higher other metrics are better; stars mark best displayed values. '
+        + ('Gravity + GDP additionally uses an exponential term in globally standardized log-GDP per capita, with all three nonnegative coefficients fitted on H1. ' if 'gdp_variant' in gravity_fit else '')
         + f'{n} locations and {int(off.sum())} corridors; fitting alpha={fit_alpha:g}, evaluation alpha={eval_alpha:g}. '
         + 'Nonneutral FERM probabilities pool the archived final Monte Carlo replicas before regularization.'
         + '}\n')

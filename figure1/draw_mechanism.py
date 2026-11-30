@@ -12,7 +12,7 @@ plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'mathtext.fontset
 ink='#243b4b'; grey='#a9adb0'; pale='#d9dcde'; orange='#c67b42'; teal='#237f7b'
 fig=plt.figure(figsize=(9.0,3.8))
 for x,letter,title in [(.035,'A','Spatial search'),(.367,'B','Features shift benefits'),(.728,'C','Sequential acceptance')]:
- fig.text(x,.94,letter,weight='bold',fontsize=10)
+ fig.text(x,.94,letter,fontsize=10)
  fig.text(x+.028,.94,title,fontsize=8.5)
 # a: schematic geometry. Node sizes schematically indicate population differences.
 a=fig.add_axes([.035,.27,.285,.60]); a.set_aspect('equal'); a.set_xlim(-2.65,2.65); a.set_ylim(-2.55,2.55); a.axis('off')
